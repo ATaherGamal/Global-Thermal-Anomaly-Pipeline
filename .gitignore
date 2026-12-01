@@ -1,0 +1,8 @@
+.env
+logs/*
+!logs/.gitkeep
+state/*
+!state/.gitkeep
+__pycache__/
+.pytest_cache/
+spark_streaming/checkpoints/
