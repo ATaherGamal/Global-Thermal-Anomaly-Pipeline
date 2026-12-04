@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NASA FireRadar Dashboard</title>
+<style>
+html,body{margin:0;background:#070E20}
+.nx{--bg:#070E20;--pn:#0E1938;--pn2:#13224A;--ln:#1F3068;--tx:#EAF0FF;--mu:#9DB0D8;display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh;background:radial-gradient(900px 420px at 85% -5%,rgba(47,107,219,.22),transparent),radial-gradient(700px 380px at 0% 100%,rgba(252,61,33,.10),transparent),var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px}
+.nx *{box-sizing:border-box}
+.nx-side{background:linear-gradient(180deg,#0B1634,#0A1229);border-right:1px solid var(--ln);padding:22px 18px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;align-self:start;height:100vh}
+.nx-brand{display:flex;gap:12px;align-items:center}
+.nx-brand img{width:58px;height:auto}
+.nx-brand b{display:block;font-size:17px}
+.nx-brand small{color:var(--mu);font-size:12px}
+.nx-nav{display:flex;flex-direction:column;gap:4px}
+.nx-nav h6{margin:14px 0 6px;font-size:11px;letter-spacing:1.2px;color:#FC3D21;font-weight:600}
+.nx-nav a{color:var(--tx);text-decoration:none;padding:9px 12px;border-radius:10px;font-size:13px;opacity:.85}
+.nx-nav a:hover,.nx-nav a.on{background:linear-gradient(90deg,rgba(11,61,145,.95),rgba(11,61,145,.15));opacity:1}
+.nx-fresh{margin-top:auto;padding:14px;border-radius:14px;background:linear-gradient(135deg,#0B3D91,#2F6BDB);font-size:13px}
+.nx-fresh small{display:block;opacity:.8;font-size:11px;margin-bottom:4px}
+.nx-main{padding:26px 28px 40px;min-width:0}
+.nx-head h1{margin:0;font-family:Georgia,serif;font-weight:400;font-size:30px}
+.nx-head p{margin:8px 0 22px;color:var(--mu);max-width:780px;line-height:1.55}
+.nx-head p b{color:var(--tx);font-weight:600}
+.nx-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.nx-card{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:18px 18px 14px;min-width:0}
+.nx-card h2{margin:0 0 2px;font-size:14px;font-weight:600}
+.nx-card .sub{color:var(--mu);font-size:12px;margin:0 0 10px}
+.kpi{border:0;color:#fff;position:relative;overflow:hidden;min-height:132px;display:flex;flex-direction:column;justify-content:space-between}
+.kpi::after{content:'';position:absolute;right:-30px;bottom:-44px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.13)}
+.kpi .l{font-size:13px;opacity:.92}
+.kpi .v{font-size:40px;line-height:1;font-variant-numeric:tabular-nums;font-weight:500}
+.kpi .v small{font-size:15px;opacity:.85;margin-left:6px}
+.kpi .s{font-size:12px;opacity:.92;position:relative;z-index:1}
+.k1{background:linear-gradient(135deg,#FC3D21,#FF6B4A)}
+.k2{background:linear-gradient(135deg,#0B3D91,#3F7BE8)}
+.k3{background:linear-gradient(135deg,#17306F,#4D6FD8)}
+.k4{background:linear-gradient(135deg,#2B3A67,#6F86C9)}
+.lg{display:flex;gap:16px;font-size:12px;color:var(--mu);margin:0 0 6px;flex-wrap:wrap}
+.lg i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px;border-radius:2px}
+.lg i.dot{width:10px;height:10px;border:0;border-radius:50%}
+.nx-chart{position:relative;min-height:220px}
+.nx-chart svg{display:block;max-width:100%}
+.nx-tip{position:absolute;pointer-events:none;background:#0A1330;border:1px solid #2C4390;border-radius:8px;padding:6px 9px;font-size:12px;line-height:1.45;box-shadow:0 6px 18px rgba(0,0,0,.45);white-space:nowrap;z-index:3}
+.nx-dw{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.nx-dw ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:12.5px;min-width:140px}
+.nx-dw li{display:flex;align-items:center;gap:8px;color:var(--mu)}
+.nx-dw li i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.nx-dw li b{color:var(--tx);font-weight:600;margin-left:auto;padding-left:12px;font-variant-numeric:tabular-nums}
+.nx-table{width:100%;border-collapse:collapse;font-size:13px}
+.nx-table th{text-align:left;font-weight:500;color:var(--mu);font-size:12px;padding:8px;border-bottom:1px solid var(--ln)}
+.nx-table td{padding:9px 8px;border-bottom:1px solid rgba(31,48,104,.6);font-variant-numeric:tabular-nums}
+.nx-table .r{text-align:right}
+.lv-Critical{color:#FF8E7C}.lv-High{color:#FFC66B}.lv-Moderate{color:#8DB6FF}.lv-Low{color:#A8B8DE}
+.nx-alerts{display:grid;gap:10px}
+.al{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 14px;border-radius:12px;background:var(--pn2);border-left:4px solid #FFB02E}
+.al.hi{border-left-color:#FC3D21}
+.al b{font-weight:600}
+.al small{color:var(--mu);display:block;margin-top:2px}
+.al .chip{align-self:start;background:rgba(252,61,33,.18);color:#FFB3A8;border-radius:999px;padding:3px 10px;font-size:12px;font-variant-numeric:tabular-nums}
+.al p{grid-column:1/-1;margin:0;color:var(--mu);font-size:12.5px;line-height:1.45}
+.nx-empty{color:var(--mu);padding:30px 0;text-align:center}
+.nx-foot{margin-top:18px;color:var(--mu);font-size:12px}
+.nx-foot summary{cursor:pointer}
+@media(max-width:1100px){.c3{grid-column:span 6}.c4,.c5,.c7,.c8{grid-column:span 12}}
+@media(max-width:820px){.nx{grid-template-columns:1fr}.nx-side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--ln)}.nx-nav{flex-direction:row;flex-wrap:wrap}.nx-nav h6{display:none}.nx-fresh{margin:0}.nx-main{padding:18px 14px}}
+@media(max-width:560px){.c3{grid-column:span 12}}
+</style></head><body>
+<div class='nx'>
+<aside class='nx-side'>
+<div class='nx-brand'><img src='__LOGO__' alt='NASA logo'><div><b>FireRadar</b><small>Egypt · VIIRS fires</small></div></div>
+<nav class='nx-nav'><h6>DASHBOARD</h6><a class='on' href='#s-over'>Overview</a><a href='#s-trend'>Daily trend</a><a href='#s-hot'>Hotspots</a><a href='#s-map'>Map</a><a href='#s-alerts'>Alerts</a></nav>
+<div class='nx-fresh'><small>Latest detection</small><b data-draw='kpi' data-field='latest_detection_ts' data-fmt='ts'>—</b></div>
+</aside>
+<main class='nx-main'>
+<header class='nx-head'><h1 id='s-over'>FireRadar · Egypt fire detections</h1>
+<p>The satellite saw <b data-draw='kpi' data-field='detections_last_24h' data-fmt='int'>—</b> detections in the last 24 hours and <b data-draw='kpi' data-field='total_detections' data-fmt='int'>—</b> in the whole window, spread over <b data-draw='kpi' data-field='active_grid_cells' data-fmt='int'>—</b> grid cells. The strongest fire reached <b data-draw='kpi' data-field='max_frp_mw' data-fmt='p2'>—</b> MW of fire radiative power.</p></header>
+<div class='nx-grid'>
+<section class='nx-card kpi k1 c3'><span class='l'>Detections · last 24 h</span><div class='v'><span data-draw='kpi' data-field='detections_last_24h' data-fmt='int'>—</span></div><span class='s'>of <span data-draw='kpi' data-field='total_detections' data-fmt='int'>—</span> in the whole window</span></section>
+<section class='nx-card kpi k2 c3'><span class='l'>Max fire power</span><div class='v'><span data-draw='kpi' data-field='max_frp_mw' data-fmt='p2'>—</span><small>MW</small></div><span class='s'>average <span data-draw='kpi' data-field='avg_frp_mw' data-fmt='p2'>—</span> MW</span></section>
+<section class='nx-card kpi k3 c3'><span class='l'>Active grid cells</span><div class='v'><span data-draw='kpi' data-field='active_grid_cells' data-fmt='int'>—</span></div><span class='s'><span data-draw='kpi' data-field='critical_alerts' data-fmt='int'>—</span> critical alerts</span></section>
+<section class='nx-card kpi k4 c3'><span class='l'>Detected at night</span><div class='v'><span data-draw='kpi' data-field='pct_night' data-fmt='pct'>—</span></div><span class='s'>high confidence: <span data-draw='kpi' data-field='pct_high_confidence' data-fmt='pct'>—</span></span></section>
+<section class='nx-card c8' id='s-trend'><h2>Detections per day</h2><p class='sub'>Solid line: daily count. Dotted line: 7-day average. A hollow point is a partial day.</p><div class='lg'><span><i style='border-color:#5AA2FF'></i>Detections</span><span><i style='border-color:#FFB02E;border-top-style:dotted'></i>7-day average</span></div><div class='nx-chart' data-draw='trend'></div></section>
+<section class='nx-card c4'><h2>Grid cells by hotspot level</h2><p class='sub'>How many 0.1° cells fall in each level.</p><div class='nx-chart' data-draw='levels'></div></section>
+<section class='nx-card c4'><h2>Detections by fire power</h2><p class='sub'>Share of detections per FRP class.</p><div class='nx-chart' data-draw='classes'></div></section>
+<section class='nx-card c8'><h2>Detections by hour of day (Cairo)</h2><p class='sub'>Most fires are seen in the early hours.</p><div class='lg'><span><i class='dot' style='background:#5AA2FF'></i>Night pass</span><span><i class='dot' style='background:#FFB02E'></i>Day pass</span></div><div class='nx-chart' data-draw='hours'></div></section>
+<section class='nx-card c5' id='s-map'><h2>Where the fires are</h2><p class='sub'>Each bubble is one real detection placed on the map of Egypt; bigger means stronger.</p><div class='lg'><span><i class='dot' style='background:#8FA6DB'></i>Low &lt; 5 MW</span><span><i class='dot' style='background:#FFB02E'></i>Moderate 5–10</span><span><i class='dot' style='background:#FC3D21'></i>High 10–30</span></div><div class='nx-chart' data-draw='map'></div></section>
+<section class='nx-card c7' id='s-hot'><h2>Top 8 hotspot cells</h2><p class='sub'>Ranked by total fire power over the window.</p><table class='nx-table'><thead><tr><th>Grid cell</th><th>Level</th><th class='r'>Detections</th><th class='r'>Total FRP (MW)</th><th class='r'>Max FRP</th></tr></thead><tbody data-draw='toprows'></tbody></table></section>
+<section class='nx-card c12' id='s-alerts'><h2>Alerts</h2><p class='sub'>Raised by the pipeline when a detection crosses a threshold.</p><div class='nx-alerts' data-draw='alerts'></div></section>
+</div>
+<details class='nx-foot'><summary>Definitions</summary><p>FRP is fire radiative power in megawatts, a measure of how intense a fire is. A grid cell is a 0.1 degree square. Hours are Cairo time. Detections come from a VIIRS satellite pass and the latest day is only partly covered.</p></details>
+</main>
+</div>
+<script>__D3__</script>
+<script>
+const __D=__DATA__;
+const __calcs={},__draws=[];
+const dash={
+ data(id){if(__D[id])return{status:'ok',data:__D[id]};const c=__calcs[id];if(c)return{status:'ok',data:c.fn(...c.inputs.map(i=>dash.data(i).data))};return{status:'error',data:null};},
+ calc(n,o){__calcs[n]=o;},
+ draw(n,f){__draws.push([n,f]);}
+};
+const __SRC={kpi:'kpi',daily:'daily',points:'points',alerts:'alerts',hotspots:'hotspots'};
+</script>
+<script>
+const C={sky:'#5AA2FF',red:'#FC3D21',amber:'#FFB02E',lo:'#8FA6DB',mu:'#9DB0D8',grid:'#22356F',tx:'#EAF0FF',pn:'#0E1938'};
+const F=d3.format(',.0f'),F1=d3.format(',.1f'),F2=d3.format(',.2f');
+const dfmt=d3.utcFormat('%b %-d'),parseD=d3.utcParse('%Y-%m-%d'),tsf=d3.utcFormat('%b %-d, %H:%M UTC');
+function rows(id,el){const s=dash.data(id);if(s.status==='ok'&&Array.isArray(s.data)&&s.data.length)return s.data;if(el){const m=document.createElement('div');m.className='nx-empty';m.textContent=s.status==='error'?'This chart could not load.':'—';el.replaceChildren(m);}return null;}
+function mkTip(el){const t=document.createElement('div');t.className='nx-tip';t.hidden=true;el.append(t);return t;}
+function showTip(el,t,lines,e){const p=d3.pointer(e,el);t.replaceChildren(...lines.map(s=>{const d=document.createElement('div');d.textContent=s;return d;}));t.hidden=false;t.style.left=Math.max(4,Math.min(p[0]+14,el.clientWidth-t.offsetWidth-4))+'px';t.style.top=Math.max(4,p[1]-t.offsetHeight-10)+'px';}
+function mkSvg(W,H,label){return d3.create('svg').attr('viewBox','0 0 '+W+' '+H).attr('width',W).attr('height',H).attr('role','img').attr('aria-label',label);}
+dash.calc('levels',{inputs:['hotspots'],fn:(hotspots)=>['Critical','High','Moderate','Low'].map(l=>({hotspot_level:l,cells:hotspots.filter(h=>h.hotspot_level===l).length}))});
+dash.calc('classes',{inputs:['points'],fn:(points)=>d3.rollups(points,v=>v.length,p=>p.frp_class).sort((a,b)=>d3.ascending(a[0],b[0])).map(a=>({frp_class:a[0].slice(2),detections:a[1]}))});
+dash.calc('hours',{inputs:['points'],fn:(points)=>d3.range(24).map(h=>({hour:h,night:points.filter(p=>p.hour_cairo===h&&p.day_night==='Night').length,day:points.filter(p=>p.hour_cairo===h&&p.day_night==='Day').length}))});
+dash.calc('topHot',{inputs:['hotspots'],fn:(hotspots)=>hotspots.slice().sort((a,b)=>b.total_frp_mw-a.total_frp_mw).slice(0,8).map(h=>({region_grid:h.region_grid,hotspot_level:h.hotspot_level,detections_all:h.detections_all,total_frp_mw:h.total_frp_mw,max_frp_all:h.max_frp_all}))});
+dash.draw('kpi',el=>{const d=rows('kpi');if(!d){el.textContent='—';return;}const v=d[0][el.dataset.field],f=el.dataset.fmt;el.textContent=f==='int'?F(v):f==='p2'?F2(v):f==='p1'?F1(v):f==='pct'?F1(v)+'%':f==='ts'?tsf(new Date(String(v).replace(' ','T').replace('+00','Z'))):String(v);});
+dash.draw('trend',el=>{const d=rows('daily',el);if(!d)return;const W=el.clientWidth||620,H=300,m={t:26,r:16,b:30,l:38};const x=d3.scalePoint(d.map(r=>r.event_date),[m.l+20,W-m.r-20]);const y=d3.scaleLinear([0,d3.max(d,r=>Math.max(r.detections,r.detections_ma7))*1.1],[H-m.b,m.t]).nice();const svg=mkSvg(W,H,'Daily detections and 7-day average over '+d.length+' days');const g=svg.append('defs').append('linearGradient').attr('id','nxarea').attr('x1',0).attr('x2',0).attr('y1',0).attr('y2',1);g.append('stop').attr('offset','0%').attr('stop-color',C.sky).attr('stop-opacity',.35);g.append('stop').attr('offset','100%').attr('stop-color',C.sky).attr('stop-opacity',0);const tk=y.ticks(5);svg.append('g').selectAll('line').data(tk).join('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',t=>y(t)).attr('y2',t=>y(t)).attr('stroke',C.grid);svg.append('g').selectAll('text').data(tk).join('text').attr('x',m.l-8).attr('y',t=>y(t)+4).attr('text-anchor','end').attr('fill',C.mu).attr('font-size',11).text(t=>F(t));svg.append('g').selectAll('text').data(d).join('text').attr('x',r=>x(r.event_date)).attr('y',H-8).attr('text-anchor','middle').attr('fill',C.mu).attr('font-size',11).text(r=>dfmt(parseD(r.event_date)));svg.append('path').attr('d',d3.area().x(r=>x(r.event_date)).y0(y(0)).y1(r=>y(r.detections))(d)).attr('fill','url(#nxarea)');const ln=k=>d3.line().x(r=>x(r.event_date)).y(r=>y(r[k]))(d);svg.append('path').attr('d',ln('detections_ma7')).attr('fill','none').attr('stroke',C.amber).attr('stroke-width',2).attr('stroke-dasharray','2 5').attr('stroke-linecap','round');svg.append('path').attr('d',ln('detections')).attr('fill','none').attr('stroke',C.sky).attr('stroke-width',2.5).attr('stroke-linejoin','round');svg.append('g').selectAll('circle').data(d).join('circle').attr('cx',r=>x(r.event_date)).attr('cy',r=>y(r.detections)).attr('r',5).attr('fill',r=>r.is_latest_day==='t'?C.pn:C.sky).attr('stroke',C.sky).attr('stroke-width',2);svg.append('g').selectAll('text').data(d).join('text').attr('x',r=>x(r.event_date)).attr('y',r=>y(r.detections)-12).attr('text-anchor','middle').attr('fill',C.tx).attr('font-size',12).attr('font-weight',600).text(r=>F(r.detections));const fl=svg.append('line').attr('y1',m.t).attr('y2',H-m.b).attr('stroke',C.mu).attr('stroke-dasharray','3 3').attr('opacity',0);let tip;svg.append('rect').attr('x',m.l).attr('y',m.t).attr('width',W-m.l-m.r).attr('height',H-m.t-m.b).attr('fill','transparent').on('mousemove',e=>{const px=d3.pointer(e)[0];const r=d.reduce((a,b)=>Math.abs(x(b.event_date)-px)<Math.abs(x(a.event_date)-px)?b:a);fl.attr('x1',x(r.event_date)).attr('x2',x(r.event_date)).attr('opacity',1);showTip(el,tip,[dfmt(parseD(r.event_date))+(r.is_latest_day==='t'?' (partial day)':''),'Detections: '+F(r.detections),'7-day average: '+F1(r.detections_ma7),'Total FRP: '+F1(r.total_frp)+' MW'],e);}).on('mouseleave',()=>{fl.attr('opacity',0);tip.hidden=true;});el.replaceChildren(svg.node());tip=mkTip(el);});
+function donut(el,d,name,val,colors,unit){const W=el.clientWidth||320,S=W>420?190:Math.max(130,Math.min(170,W-20));const total=d3.sum(d,r=>r[val]);const wrap=document.createElement('div');wrap.className='nx-dw';const svg=mkSvg(S,S,'Donut chart, '+d.map(r=>r[name]+' '+r[val]).join(', '));const arcs=d3.pie().sort(null).value(r=>r[val]).padAngle(0.03)(d);const arc=d3.arc().innerRadius(S*0.34).outerRadius(S*0.48).cornerRadius(4);const gg=svg.append('g').attr('transform','translate('+S/2+','+S/2+')');let tip;gg.selectAll('path').data(arcs).join('path').attr('d',arc).attr('fill',a=>colors[a.data[name]]||C.lo).on('mousemove',(e,a)=>showTip(el,tip,[a.data[name],F(a.data[val])+' '+unit+' ('+d3.format('.0%')(a.data[val]/total)+')'],e)).on('mouseleave',()=>{tip.hidden=true;});gg.append('text').attr('text-anchor','middle').attr('y',4).attr('fill',C.tx).attr('font-size',26).attr('font-weight',500).text(F(total));gg.append('text').attr('text-anchor','middle').attr('y',22).attr('fill',C.mu).attr('font-size',11).text(unit);wrap.append(svg.node());const ul=document.createElement('ul');d.forEach(r=>{const li=document.createElement('li');const i=document.createElement('i');i.style.background=colors[r[name]]||C.lo;const s=document.createElement('span');s.textContent=r[name];const b=document.createElement('b');b.textContent=F(r[val]);li.append(i,s,b);ul.append(li);});wrap.append(ul);el.replaceChildren(wrap);tip=mkTip(el);}
+dash.draw('levels',el=>{const d=rows('levels',el);if(d)donut(el,d,'hotspot_level','cells',{Critical:C.red,High:C.amber,Moderate:C.sky,Low:C.lo},'cells');});
+dash.draw('classes',el=>{const d=rows('classes',el);if(d)donut(el,d,'frp_class','detections',{'Low (<5 MW)':C.lo,'Moderate (5-10 MW)':C.amber,'High (10-30 MW)':C.red,'Extreme (>=30 MW)':'#E040A0'},'detections');});
+dash.draw('hours',el=>{const d=rows('hours',el);if(!d)return;const W=el.clientWidth||560,H=260,m={t:16,r:10,b:28,l:34};const x=d3.scaleBand(d.map(r=>r.hour),[m.l,W-m.r]).padding(0.25);const y=d3.scaleLinear([0,d3.max(d,r=>r.night+r.day)*1.1],[H-m.b,m.t]).nice();const svg=mkSvg(W,H,'Detections per Cairo hour, night and day passes');const tk=y.ticks(4);svg.append('g').selectAll('line').data(tk).join('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',t=>y(t)).attr('y2',t=>y(t)).attr('stroke',C.grid);svg.append('g').selectAll('text').data(tk).join('text').attr('x',m.l-6).attr('y',t=>y(t)+4).attr('text-anchor','end').attr('fill',C.mu).attr('font-size',11).text(t=>F(t));svg.append('g').selectAll('text').data(d.filter(r=>r.hour%3===0)).join('text').attr('x',r=>x(r.hour)+x.bandwidth()/2).attr('y',H-8).attr('text-anchor','middle').attr('fill',C.mu).attr('font-size',11).text(r=>String(r.hour).padStart(2,'0')+':00');let tip;const grp=svg.append('g').selectAll('g').data(d).join('g').on('mousemove',(e,r)=>showTip(el,tip,[String(r.hour).padStart(2,'0')+':00 Cairo','Night pass: '+F(r.night),'Day pass: '+F(r.day),'Total: '+F(r.night+r.day)],e)).on('mouseleave',()=>{tip.hidden=true;});grp.append('rect').attr('x',r=>x(r.hour)).attr('width',x.bandwidth()).attr('y',m.t).attr('height',H-m.t-m.b).attr('fill','transparent');grp.append('rect').attr('x',r=>x(r.hour)).attr('width',x.bandwidth()).attr('y',r=>y(r.night)).attr('height',r=>y(0)-y(r.night)).attr('fill',C.sky).attr('rx',3);grp.append('rect').attr('x',r=>x(r.hour)).attr('width',x.bandwidth()).attr('y',r=>y(r.night+r.day)).attr('height',r=>y(r.night)-y(r.night+r.day)).attr('fill',C.amber).attr('stroke',C.pn).attr('stroke-width',r=>r.night>0&&r.day>0?2:0).attr('rx',3);el.replaceChildren(svg.node());tip=mkTip(el);});
+dash.draw('map',el=>{const d=rows('points',el);if(!d)return;const W=Math.min(el.clientWidth||460,640);const eg=__GEO__.features.find(f=>f.id==818);const proj=d3.geoMercator().fitExtent([[8,8],[W-8,W*1.0-8]],{type:'Feature',geometry:eg.geometry});const path=d3.geoPath(proj);const b=path.bounds(eg),H=Math.round(b[1][1]+10);const svg=mkSvg(W,H,'Map of '+d.length+' fire detections inside Egypt');svg.append('rect').attr('width',W).attr('height',H).attr('rx',12).attr('fill','#0A1430');svg.append('g').selectAll('path').data(__GEO__.features.filter(f=>f.id!=818)).join('path').attr('d',path).attr('fill','#101C42').attr('stroke','#243A7C').attr('stroke-width',.8);svg.append('path').datum(eg).attr('d',path).attr('fill','#17285F').attr('stroke','#5C7FD8').attr('stroke-width',1.4);const gr=d3.geoGraticule().step([2,2]);svg.append('path').datum(gr()).attr('d',path).attr('fill','none').attr('stroke','#2A3F85').attr('stroke-opacity',.35).attr('stroke-width',.6);const cities=[['Cairo',31.24,30.04],['Alexandria',29.92,31.2],['Aswan',32.9,24.09],['Luxor',32.64,25.69]];svg.append('g').selectAll('text').data(cities).join('text').attr('x',c=>proj([c[1],c[2]])[0]).attr('y',c=>proj([c[1],c[2]])[1]-6).attr('text-anchor','middle').attr('fill',C.mu).attr('font-size',10).text(c=>c[0]);svg.append('g').selectAll('circle').data(cities).join('circle').attr('cx',c=>proj([c[1],c[2]])[0]).attr('cy',c=>proj([c[1],c[2]])[1]).attr('r',2).attr('fill',C.mu);const r=d3.scaleSqrt([0,26],[2.5,11]);const col=p=>p.frp>=10?C.red:p.frp>=5?C.amber:C.lo;let tip;svg.append('g').selectAll('circle').data(d.slice().sort((a,b)=>b.frp-a.frp)).join('circle').attr('cx',p=>proj([p.lon,p.lat])[0]).attr('cy',p=>proj([p.lon,p.lat])[1]).attr('r',p=>r(p.frp)).attr('fill',col).attr('fill-opacity',.85).attr('stroke',C.pn).attr('stroke-width',1).on('mousemove',(e,p)=>showTip(el,tip,['FRP '+F2(p.frp)+' MW',p.lat.toFixed(2)+'°N, '+p.lon.toFixed(2)+'°E',dfmt(parseD(p.event_date))+', '+String(p.hour_cairo).padStart(2,'0')+':00 Cairo'],e)).on('mouseleave',()=>{tip.hidden=true;});el.replaceChildren(svg.node());tip=mkTip(el);});
+dash.draw('toprows',tb=>{const d=rows('topHot');if(!d){tb.replaceChildren();return;}tb.replaceChildren(...d.map(r=>{const tr=document.createElement('tr');[['region_grid',r.region_grid,''],['hotspot_level',r.hotspot_level,'lv-'+r.hotspot_level],['detections_all',F(r.detections_all),'r'],['total_frp_mw',F1(r.total_frp_mw),'r'],['max_frp_all',F2(r.max_frp_all),'r']].forEach(c=>{const td=document.createElement('td');td.className=c[2];td.textContent=c[1];tr.append(td);});return tr;}));});
+dash.draw('alerts',el=>{const d=rows('alerts',el);if(!d)return;el.replaceChildren(...d.map(a=>{const c=document.createElement('div');c.className='al'+(a.severity==='HIGH'?' hi':'');const l=document.createElement('div');const b=document.createElement('b');b.textContent=String(a.alert_type).split('_').join(' ');const s=document.createElement('small');s.textContent=a.region_grid+' · '+a.alert_date+' · '+a.severity;l.append(b,s);const ch=document.createElement('span');ch.className='chip';ch.textContent=F2(a.frp)+' MW';const p=document.createElement('p');p.textContent=a.alert_message;c.append(l,ch,p);return c;}));});
+function __run(){__draws.forEach(([n,f])=>document.querySelectorAll('[data-draw="'+n+'"]').forEach(el=>f(el)));}
+__run();let __t;addEventListener('resize',()=>{clearTimeout(__t);__t=setTimeout(__run,150);});
+</script>
+</body></html>

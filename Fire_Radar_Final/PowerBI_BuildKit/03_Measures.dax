@@ -1,0 +1,28 @@
+// ---- Table: _Measures (Enter Data, empty) ----
+// Fact-table measures respond to slicers (date, confidence, day/night, grid).
+Detections          = COUNTROWS(v_fire_detections)
+Avg FRP (MW)        = AVERAGE(v_fire_detections[frp])
+Total FRP (MW)      = SUM(v_fire_detections[frp])
+Max FRP (MW)        = MAX(v_fire_detections[frp])
+Max Brightness TI4 (K) = MAX(v_fire_detections[bright_ti4])
+Pct High Confidence = DIVIDE(CALCULATE([Detections], v_fire_detections[confidence_label]="High"), [Detections])
+Pct Night           = DIVIDE(CALCULATE([Detections], v_fire_detections[day_night]="Night"), [Detections])
+Active Grid Cells   = DISTINCTCOUNT(v_fire_detections[region_grid])
+Latest Detection    = MAX(v_fire_detections[event_timestamp])
+Detections Last 7D  = VAR t = [Latest Detection] RETURN CALCULATE([Detections], ALL(DimDate), v_fire_detections[event_timestamp] > t - 7)
+Detections Prev 7D  = VAR t = [Latest Detection] RETURN CALCULATE([Detections], ALL(DimDate), v_fire_detections[event_timestamp] > t - 14, v_fire_detections[event_timestamp] <= t - 7)
+WoW Change %        = DIVIDE([Detections Last 7D] - [Detections Prev 7D], [Detections Prev 7D])
+Alerts              = COUNTROWS(v_alerts)
+Critical Alerts     = CALCULATE([Alerts], v_alerts[severity]="CRITICAL")
+// Server-computed single-row KPIs (use when slicers must NOT apply):
+KPI Total Detections = MAX(v_kpi_summary[total_detections])
+KPI Last 24h         = MAX(v_kpi_summary[detections_last_24h])
+// Monitoring
+DQ Checks Failed     = CALCULATE(COUNTROWS(v_data_quality), v_data_quality[status] <> "OK")
+Pipeline Status      = IF(COUNTROWS(FILTER(v_pipeline_health, v_pipeline_health[status]="CRITICAL"))>0,"CRITICAL",
+                       IF(COUNTROWS(FILTER(v_pipeline_health, v_pipeline_health[status]="WARNING"))>0,"WARNING","OK"))
+// Last refresh time: create a Power Query query named RefreshLog = #table(type table [LastRefresh=datetime], {{DateTime.LocalNow()}}) ; it is evaluated at each refresh.
+Last Refresh (Power BI) = MAX(RefreshLog[LastRefresh])
+Data Age (hours) = DATEDIFF([Latest Detection], MAX(RefreshLog[LastRefresh]), HOUR)
+// Conditional-format colour helper
+Hotspot Colour = SWITCH(SELECTEDVALUE(v_hotspot_grid[hotspot_level]),"Critical","#B71C1C","High","#E65100","Moderate","#F9A825","Low","#FDD835","#9E9E9E")

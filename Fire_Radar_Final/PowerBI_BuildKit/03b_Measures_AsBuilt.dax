@@ -1,0 +1,12 @@
+// Measures valid for the model AS BUILT (12 imported tables; no DimDate / RefreshLog).
+// Tested as a DAX query on the Power BI Service (see Testing_Report PB09).
+DEFINE
+  MEASURE v_fire_detections[Detections] = COUNTROWS(v_fire_detections)
+  MEASURE v_fire_detections[Avg FRP (MW)] = AVERAGE(v_fire_detections[frp])
+  MEASURE v_fire_detections[Max FRP (MW)] = MAX(v_fire_detections[frp])
+  MEASURE v_fire_detections[Pct Night] = DIVIDE(CALCULATE([Detections], v_fire_detections[day_night]="Night"), [Detections])
+  MEASURE v_fire_detections[Pct High Confidence] = DIVIDE(CALCULATE([Detections], v_fire_detections[confidence_label]="High"), [Detections])
+  MEASURE v_fire_detections[Active Grid Cells] = DISTINCTCOUNT(v_fire_detections[region_grid])
+EVALUATE
+ROW("Detections",[Detections],"Avg FRP",ROUND([Avg FRP (MW)],2),"Max FRP",[Max FRP (MW)],
+    "Pct Night",ROUND([Pct Night],4),"Pct High Conf",ROUND([Pct High Confidence],4),"Active cells",[Active Grid Cells])

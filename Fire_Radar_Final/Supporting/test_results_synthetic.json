@@ -1,0 +1,182 @@
+[
+ {
+  "id": "S01",
+  "name": "All 12 views exist",
+  "objective": "SQL views deploy on real schema",
+  "input": "analytics.sql",
+  "expected": "12",
+  "actual": "12",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "S02",
+  "name": "KPI view equals independent pandas calc",
+  "objective": "KPI recalculation correctness",
+  "input": "266 synthetic detections",
+  "expected": "{'total': 266, 'h24': 14, 'd7': 121, 'avgfrp': np.float64(6.77), 'maxfrp': np.float64(40.89), 'pcth': np.float64(29.3), 'grids': 143}",
+  "actual": "{'total': 266, 'h24': 14, 'd7': 121, 'avgfrp': 6.77, 'maxfrp': 40.89, 'pcth': 29.3, 'grids': 143}",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "S03",
+  "name": "Daily trend totals reconcile",
+  "objective": "Sum of daily = total rows; spine gap-free",
+  "input": "266 rows",
+  "expected": "sum=266, days=20",
+  "actual": "sum=266, days=20",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "S04",
+  "name": "Hotspot grid reconciles",
+  "objective": "Grid detections sum to total; coordinates inside Egypt bbox",
+  "input": "view",
+  "expected": "sum=266",
+  "actual": "sum=266",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "S05",
+  "name": "Grid centroid = mean of real coordinates",
+  "objective": "No fabricated coordinates",
+  "input": "pandas groupby",
+  "expected": "max abs diff < 1e-9",
+  "actual": "7.11e-15",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "S06",
+  "name": "Injected spike day flagged SPIKE",
+  "objective": "Anomaly rule detects a known anomaly",
+  "input": "day 2026-11-27 +40 rows",
+  "expected": "2026-11-27 in SPIKE days",
+  "actual": "['2026-11-27']",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "S07",
+  "name": "Cluster alerts get map coordinates from grid centre",
+  "objective": "Alerts map-ready (no NULL map_lat/lon)",
+  "input": "fire_alerts",
+  "expected": "0",
+  "actual": "0",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "S08",
+  "name": "DQ clean on well-formed data",
+  "objective": "No false positives on valid data",
+  "input": "fixture",
+  "expected": "0",
+  "actual": "0",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "S09",
+  "name": "DQ checks catch injected defects",
+  "objective": "Each check fires on a known bad row",
+  "input": "5 bad rows inserted",
+  "expected": "each >=1",
+  "actual": "{'frp is NULL': 1, 'confidence not in (l,n,h)': 1, 'outside Egypt bbox (lat 21.5-32, lon 24.5-37)': 1, 'region_grid inconsistent with lat/lon': 1, 'event alert without matching detection': 1}",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "S10",
+  "name": "Detections lacking metrics window are reported",
+  "objective": "Reconciliation check 12 sees the 4 injected detections",
+  "input": "4 injected rows without metrics",
+  "expected": ">=4",
+  "actual": "4",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "S11",
+  "name": "Staleness thresholds (30h / 8h / 10min)",
+  "objective": "Monitoring status changes with data age",
+  "input": "ingested_at shifted",
+  "expected": "CRITICAL / WARNING / OK",
+  "actual": "CRITICAL / WARNING / OK",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "S12",
+  "name": "Refresh: 2 new detections propagate to KPI + grid views",
+  "objective": "View updates and KPI recalculation after source change",
+  "input": "+2 rows (55 MW / 367 K) in new cell",
+  "expected": "total 266->268, max FRP 55, max TI4 367, grids 143->144",
+  "actual": "total 266->268, max FRP 55.0, TI4 367.0, grids 143->144",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "S13",
+  "name": "Refresh: new critical alert visible",
+  "objective": "Alert view reflects new alert",
+  "input": "55 MW high-confidence",
+  "expected": "CRITICAL HIGH_FRP...",
+  "actual": "[('CRITICAL', 'HIGH_FRP_HIGH_CONFIDENCE')]",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "S14",
+  "name": "Reload same data is idempotent",
+  "objective": "Upsert-by-event_id behaviour does not double count",
+  "input": "re-send 2 rows",
+  "expected": "268",
+  "actual": "268",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "S15",
+  "name": "Hotspot level rule (>=30 MW => Critical)",
+  "objective": "Thresholds applied as documented",
+  "input": "cell 26.0_33.0 max FRP 55",
+  "expected": "Critical",
+  "actual": "[('Critical', 2)]",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "S16",
+  "name": "All 14 stand-alone KPI queries execute",
+  "objective": "Queries valid on schema",
+  "input": "14 queries",
+  "expected": "14",
+  "actual": "14",
+  "status": "PASS",
+  "issue": "[]"
+ },
+ {
+  "id": "S17",
+  "name": "Slicer-equivalent filter (date range + High confidence)",
+  "objective": "Filtered SQL matches pandas",
+  "input": "15-20 Nov, High",
+  "expected": "(21, np.float64(6.61))",
+  "actual": "(21, Decimal('6.61'))",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "S18",
+  "name": "Existing project unit tests still pass",
+  "objective": "Project functionality preserved (no project file modified)",
+  "input": "pytest tests/ (tests/test_producer.py)",
+  "expected": "all pass",
+  "actual": "4 passed in 0.78s",
+  "status": "PASS",
+  "issue": ""
+ }
+]

@@ -1,0 +1,111 @@
+{
+ "scope": "Rebuilt warehouse (raw tables reconstructed from view exports; regional_metrics empty). v_data_quality and v_pipeline_health not compared.",
+ "tests": [
+  {
+   "id": "Q01",
+   "name": "Rebuilt raw tables loaded",
+   "expected": "(304, 6)",
+   "actual": "(304, 6)",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Q02",
+   "name": "analytics.sql deploys on the rebuilt warehouse",
+   "expected": "12",
+   "actual": "12",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Q03",
+   "name": "v_fire_detections on rebuilt data = exported CSV from the real DB",
+   "expected": "304 rows",
+   "actual": "304 rows",
+   "status": "PASS",
+   "note": "identical on 22 columns"
+  },
+  {
+   "id": "Q04",
+   "name": "v_daily_trend on rebuilt data = exported CSV from the real DB",
+   "expected": "6 rows",
+   "actual": "6 rows",
+   "status": "PASS",
+   "note": "identical on 11 columns"
+  },
+  {
+   "id": "Q05",
+   "name": "v_hourly_pattern on rebuilt data = exported CSV from the real DB",
+   "expected": "5 rows",
+   "actual": "5 rows",
+   "status": "PASS",
+   "note": "identical on 6 columns"
+  },
+  {
+   "id": "Q06",
+   "name": "v_hotspot_grid on rebuilt data = exported CSV from the real DB",
+   "expected": "93 rows",
+   "actual": "93 rows",
+   "status": "PASS",
+   "note": "identical on 22 columns"
+  },
+  {
+   "id": "Q07",
+   "name": "v_region_change on rebuilt data = exported CSV from the real DB",
+   "expected": "93 rows",
+   "actual": "93 rows",
+   "status": "PASS",
+   "note": "identical on 6 columns"
+  },
+  {
+   "id": "Q08",
+   "name": "v_alerts on rebuilt data = exported CSV from the real DB",
+   "expected": "6 rows",
+   "actual": "6 rows",
+   "status": "PASS",
+   "note": "identical on 15 columns"
+  },
+  {
+   "id": "Q09",
+   "name": "v_alert_daily on rebuilt data = exported CSV from the real DB",
+   "expected": "5 rows",
+   "actual": "5 rows",
+   "status": "PASS",
+   "note": "identical on 6 columns"
+  },
+  {
+   "id": "Q10",
+   "name": "v_anomaly_daily on rebuilt data = exported CSV from the real DB",
+   "expected": "6 rows",
+   "actual": "6 rows",
+   "status": "PASS",
+   "note": "identical on 9 columns"
+  },
+  {
+   "id": "Q11",
+   "name": "v_kpi_summary on rebuilt data = exported CSV",
+   "expected": "all columns equal",
+   "actual": "all equal",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Q12",
+   "name": "Headline numbers: SQL view equals independent pandas calculation",
+   "expected": "{'total': 304, 'max_frp': 50.21, 'avg_frp': 2.4, 'night_pct': np.float64(82.2), 'grid_cells': 93, 'max_ti4': 367.0, 'first_day': '2026-11-28', 'last_day': '2026-12-03'}",
+   "actual": "{'total': 304, 'max_frp': 50.21, 'avg_frp': 2.4, 'night_pct': 82.2, 'grid_cells': 93, 'max_ti4': 367.0, 'first_day': '2026-11-28', 'last_day': '2026-12-03'}",
+   "status": "PASS",
+   "note": ""
+  },
+  {
+   "id": "Q13",
+   "name": "Detections per hotspot grid sum to the table total",
+   "expected": "304",
+   "actual": "304",
+   "status": "PASS",
+   "note": ""
+  }
+ ],
+ "passed": 13,
+ "failed": 0
+}

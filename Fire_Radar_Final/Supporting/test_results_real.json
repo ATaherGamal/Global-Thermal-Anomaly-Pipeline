@@ -1,0 +1,172 @@
+[
+ {
+  "id": "R01",
+  "name": "analytics.sql deploys on real warehouse",
+  "objective": "12 views created without error",
+  "input": "analytics.sql on dump",
+  "expected": "12",
+  "actual": "12",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "R02",
+  "name": "Dump restored completely",
+  "objective": "Row counts equal those seen in the source DB (246 detections confirmed by SELECT count(*) on the user's DB)",
+  "input": "dump",
+  "expected": "(246, 158, 5)",
+  "actual": "(246, 158, 5)",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "R03",
+  "name": "KPI summary equals independent pandas calculation",
+  "objective": "KPI correctness on real data",
+  "input": "v_kpi_summary vs pandas",
+  "expected": "{'total': 246, 'h24': 56, 'd7': 246, 'avg': np.float64(2.33), 'mx': np.float64(25.68), 'tot': np.float64(574.2), 't4': np.float64(367.0), 'ph': np.float64(1.2), 'pn': np.float64(81.3), 'grids': 84}",
+  "actual": "{'total': 246, 'h24': 56, 'd7': 246, 'avg': 2.33, 'mx': 25.68, 'tot': 574.2, 't4': 367.0, 'ph': 1.2, 'pn': 81.3, 'grids': 84}",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "R04",
+  "name": "Daily trend equals pandas groupby",
+  "objective": "Per-day counts and total",
+  "input": "5 days",
+  "expected": "[np.int64(40), np.int64(47), np.int64(63), np.int64(89), np.int64(7)]",
+  "actual": "[40, 47, 63, 89, 7]",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "R05",
+  "name": "Hotspot grid = pandas (counts, centroids, FRP)",
+  "objective": "Map layer uses real coordinates only; total FRP equals exact sum within 0.05 (view rounds to 1 decimal)",
+  "input": "84 cells",
+  "expected": "counts identical, centroids identical, FRP within 0.05",
+  "actual": "cells=84, max centroid diff 7.1e-15",
+  "status": "PASS",
+  "issue": "First run FAILED: test compared to Python's round-half-even; PostgreSQL rounds half-up (e.g. 1.05 -> 1.1). Test criterion corrected, SQL unchanged."
+ },
+ {
+  "id": "R06",
+  "name": "Hotspot level rule matches independent implementation",
+  "objective": "Documented thresholds applied correctly",
+  "input": "84 cells",
+  "expected": "{'Low': 36, 'Moderate': 31, 'High': 14, 'Critical': 3}",
+  "actual": "{'Low': 36, 'Moderate': 31, 'High': 14, 'Critical': 3}",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "R07",
+  "name": "Data-quality view agrees with independent pandas checks",
+  "objective": "DQ result trustworthy; real data is clean on all 12 checks",
+  "input": "pandas: grid mismatches / metric mismatches",
+  "expected": "0 / 0 / 0 failed checks",
+  "actual": "0 / 0 / 0 failed checks",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "R08",
+  "name": "Stored alerts equal alerts recomputed from the documented rules",
+  "objective": "Verifies existing Spark alert logic output on real data",
+  "input": "rules: h&FRP>10 ; cluster count>=5 or avg FRP>=15",
+  "expected": "['cluster_28.0_34.2_202611301100', 'cluster_28.0_34.2_202612010000', 'cluster_30.0_30.7_202611301000', 'cluster_30.7_33.8_202612012300', 'event_9ac5f114128de53b']",
+  "actual": "['cluster_28.0_34.2_202611301100', 'cluster_28.0_34.2_202612010000', 'cluster_30.0_30.7_202611301000', 'cluster_30.7_33.8_202612012300', 'event_9ac5f114128de53b']",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "R09",
+  "name": "Alert view gives every alert a map position",
+  "objective": "Cluster alerts (NULL lat/lon in source) get grid centre",
+  "input": "5 alerts",
+  "expected": "0 null positions",
+  "actual": "0",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "R10",
+  "name": "Anomaly view: insufficient baseline + partial day honestly labelled",
+  "objective": "No false SPIKE/DROP with <6 days",
+  "input": "5 real days",
+  "expected": "4x INSUFFICIENT_BASELINE + 1x PARTIAL_DAY",
+  "actual": "['INSUFFICIENT_BASELINE', 'INSUFFICIENT_BASELINE', 'INSUFFICIENT_BASELINE', 'INSUFFICIENT_BASELINE', 'PARTIAL_DAY']",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "R11",
+  "name": "Hourly pattern / region change / alert daily / ingest hourly reconcile",
+  "objective": "Sums equal source totals",
+  "input": "hourly=246, alerts=5",
+  "expected": "246 / 5 / all cells NEW (no previous week)",
+  "actual": "246 / 5 / {'NEW'}",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "R12",
+  "name": "All 14 KPI queries execute on real data",
+  "objective": "Queries valid",
+  "input": "14 queries",
+  "expected": "14",
+  "actual": "14",
+  "status": "PASS",
+  "issue": "[]"
+ },
+ {
+  "id": "R13",
+  "name": "Slicer-equivalent filter (date range + Night) equals pandas",
+  "objective": "Filter behaviour that Power BI slicers will reproduce",
+  "input": "29 Nov-1 Dec, Night",
+  "expected": "(170, 1.46)",
+  "actual": "(170, 1.46)",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "R14",
+  "name": "DQ checks catch defects injected into a clone of the real data",
+  "objective": "Each rule fires on a known bad row",
+  "input": "4 bad detections + 1 orphan alert (clone DB)",
+  "expected": "{'frp is NULL': 1, 'confidence not in (l,n,h)': 1, 'outside Egypt bbox (lat 21.5-32, lon 24.5-37)': 1, 'region_grid inconsistent with lat/lon': 1, 'event alert without matching detection': 1}",
+  "actual": "{'frp is NULL': 1, 'confidence not in (l,n,h)': 1, 'outside Egypt bbox (lat 21.5-32, lon 24.5-37)': 1, 'region_grid inconsistent with lat/lon': 1, 'event alert without matching detection': 1}",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "R15",
+  "name": "Staleness thresholds (30h / 8h / 10min)",
+  "objective": "Monitoring status reacts to data age",
+  "input": "ingested_at shifted on clone",
+  "expected": "CRITICAL / WARNING / OK",
+  "actual": "CRITICAL / WARNING / OK",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "R16",
+  "name": "Refresh: new detections + alert reach KPI, grid, alert views",
+  "objective": "SQL view updates and KPI recalculation after source change (clone DB)",
+  "input": "+2 detections (55 MW) and 1 critical alert",
+  "expected": "total 246->248, max FRP 55, TI4 380, cells 84->85, alerts 5->6, critical 1, cell level Critical",
+  "actual": "total 246->248, max FRP 55.0, TI4 380.0, cells 84->85, alerts 5->6, critical 1, level Critical",
+  "status": "PASS",
+  "issue": ""
+ },
+ {
+  "id": "R17",
+  "name": "Re-sending an existing event does not duplicate it",
+  "objective": "Primary-key upsert keeps KPIs stable",
+  "input": "event t_new1 re-sent",
+  "expected": "248",
+  "actual": "248",
+  "status": "PASS",
+  "issue": ""
+ }
+]

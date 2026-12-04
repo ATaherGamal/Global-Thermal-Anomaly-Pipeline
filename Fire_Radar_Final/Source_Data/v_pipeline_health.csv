@@ -1,0 +1,12 @@
+ord,category,indicator,value,status,ts
+1,Data availability,fire_detections rows,304,OK,
+2,Data availability,regional_metrics rows,201,OK,
+3,Data availability,fire_alerts rows,6,INFO,
+4,Freshness,latest detection (UTC),2026-12-03 10:55,OK,2026-12-03 10:55:00+00
+5,Freshness,"last successful load (ingested_at, UTC)",2026-12-03 22:56,OK,2026-12-03 22:56:02.245352+00
+6,Freshness,last regional_metrics update (UTC),2026-12-03 22:56,OK,2026-12-03 22:56:03.129997+00
+7,Freshness,last alert created (UTC),2026-12-03 22:56,INFO,2026-12-03 22:56:03.407603+00
+8,Throughput,rows ingested last 1 h,58,INFO,
+9,Throughput,rows ingested last 24 h,58,INFO,
+10,Throughput,"avg ingestion lag, last 24 h (min)",1305.8,INFO,
+11,Data quality,failed quality checks (of 12),0,OK,
