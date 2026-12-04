@@ -1,0 +1,13 @@
+ord,table_name,check_name,failing_rows,total_rows,failing_pct,status
+1,fire_detections,frp is NULL,0,304,0.00,OK
+2,fire_detections,frp is negative,0,304,0.00,OK
+3,fire_detections,bright_ti4 is NULL,0,304,0.00,OK
+4,fire_detections,"confidence not in (l,n,h)",0,304,0.00,OK
+5,fire_detections,"daynight not in (D,N)",0,304,0.00,OK
+6,fire_detections,"outside Egypt bbox (lat 21.5-32, lon 24.5-37)",0,304,0.00,OK
+7,fire_detections,event_timestamp in the future (> now + 1h),0,304,0.00,OK
+8,fire_detections,region_grid inconsistent with lat/lon,0,304,0.00,OK
+9,fire_detections,same pixel/time/satellite under >1 event_id,0,304,0.00,OK
+10,fire_alerts,event alert without matching detection,0,1,0.00,OK
+11,regional_metrics,fire_count differs from detections in that window/grid,0,201,0.00,OK
+12,fire_detections,detection with no regional_metrics window,0,304,0.00,OK

@@ -1,0 +1,6 @@
+{
+  "name": "FireRadar",
+  "dataColors": ["#E65100","#B71C1C","#F9A825","#37474F","#0277BD","#2E7D32","#6A1B9A","#8D6E63"],
+  "background": "#FFFFFF", "foreground": "#263238", "tableAccent": "#E65100",
+  "visualStyles": { "*": { "*": { "title": [{ "fontFamily": "Segoe UI Semibold", "fontSize": 12, "fontColor": { "solid": { "color": "#263238" } } }] } } }
+}
