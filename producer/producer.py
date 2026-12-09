@@ -4,6 +4,7 @@ Fetches the latest fire detections, skips ones already sent, publishes the rest
 to Kafka, and records an event id only after the broker confirmed the write.
 Exit code is 0 on success and 1 on any failure (so Airflow can mark the task failed).
 """
+import argparse
 import hashlib
 import json
 import logging
@@ -12,6 +13,7 @@ import sys
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
+import pandas as pd
 from kafka import KafkaProducer
 from kafka.errors import KafkaError
 
@@ -59,12 +61,24 @@ def load_sent_ids():
     return {line.strip() for line in SENT_IDS_FILE.read_text().splitlines() if line.strip()}
 
 
-def main():
+def parse_args(argv=None):
+    parser = argparse.ArgumentParser(description='NASA FIRMS -> Kafka producer')
+    parser.add_argument('--csv', help='send the rows of a local FIRMS CSV file instead of '
+                                      'calling the NASA API (e.g. sample_data/nasa_fires_5days.csv)')
+    return parser.parse_args(argv)
+
+
+def main(argv=None):
+    args = parse_args(argv)
     setup_logging()
     try:
-        df = fetch_fires()
-    except FirmsError as e:
-        log.error('Fetch failed: %s', e)
+        if args.csv:
+            df = pd.read_csv(args.csv)
+            log.info('Loaded %d rows from %s (offline mode, NASA API not called)', len(df), args.csv)
+        else:
+            df = fetch_fires()
+    except (FirmsError, OSError, pd.errors.ParserError) as e:
+        log.error('Could not load data: %s', e)
         return 1
     df = df.astype(object).where(df.notna(), None)  # NaN is not valid JSON
 
