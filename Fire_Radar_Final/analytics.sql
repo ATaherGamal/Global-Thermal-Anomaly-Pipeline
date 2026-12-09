@@ -34,7 +34,7 @@
 --     data). The newest day is labelled PARTIAL_DAY and never judged.
 --   * Monitoring thresholds are in v_pipeline_health comments.
 --   * Geography: only latitude/longitude and region_grid exist in the data. A grid
---     cell's centre is parsed from region_grid ("27.2_31.0"); no external
+--     cell's centre is parsed from region_grid ("27.2_31.0"; negative cells such as "-1.4_29.2" are valid); no external
 --     geocoding / governorate lookup is used because none exists in the project.
 -- =====================================================================
 
@@ -297,8 +297,8 @@ checks AS (
   UNION ALL SELECT 5,'fire_detections','daynight not in (D,N)',
          COUNT(*) FILTER (WHERE daynight IS NULL OR upper(daynight) NOT IN ('D','N')),
          (SELECT n FROM t) FROM public.fire_detections
-  UNION ALL SELECT 6,'fire_detections','outside Egypt bbox (lat 21.5-32, lon 24.5-37)',
-         COUNT(*) FILTER (WHERE latitude NOT BETWEEN 21.5 AND 32.0 OR longitude NOT BETWEEN 24.5 AND 37.0),
+  UNION ALL SELECT 6,'fire_detections','outside Africa bbox (lat -35 to 38, lon -18 to 52)',
+         COUNT(*) FILTER (WHERE latitude NOT BETWEEN -35.0 AND 38.0 OR longitude NOT BETWEEN -18.0 AND 52.0),
          (SELECT n FROM t) FROM public.fire_detections
   UNION ALL SELECT 7,'fire_detections','event_timestamp in the future (> now + 1h)',
          COUNT(*) FILTER (WHERE event_timestamp > now() + INTERVAL '1 hour'),

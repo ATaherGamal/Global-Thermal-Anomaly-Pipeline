@@ -1,0 +1,154 @@
+[
+ {
+  "id": "A01",
+  "name": "Raw file rows = distinct event_ids = warehouse rows",
+  "expected": "142080",
+  "actual": "(142080, 142080, 142080)",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "A02",
+  "name": "Same event_id set in raw file and warehouse",
+  "expected": "identical",
+  "actual": "identical",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "A03",
+  "name": "All raw points lie inside the Africa query box (-35..38 N, -18..52 E)",
+  "expected": "True",
+  "actual": "True",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "A04",
+  "name": "v_kpi_summary equals pandas on the raw file",
+  "expected": "{'total': 142080, 'last24': 43739, 'avg': np.float64(8.28), 'mx': np.float64(817.79), 'tot': np.float64(1176281.1), 'hi': np.float64(4.3), 'night': np.float64(18.3)}",
+  "actual": "{'total': 142080, 'last24': 43739, 'avg': 8.28, 'mx': 817.79, 'tot': 1176281.1, 'hi': 4.3, 'night': 18.3}",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "A05",
+  "name": "Exported v_kpi_summary.csv equals the live view",
+  "expected": "{'total': 142080, 'last24': 43739, 'avg': 8.28, 'mx': 817.79, 'tot': 1176281.1, 'hi': 4.3, 'night': 18.3}",
+  "actual": "{'total': 142080, 'last24': 43739, 'avg': 8.28, 'mx': 817.79, 'tot': 1176281.1, 'hi': 4.3, 'night': 18.3}",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "A06",
+  "name": "Active 0.1-degree grid cells",
+  "expected": "21308",
+  "actual": "21308",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "A07",
+  "name": "Detections per cell (all 21,308 cells) match pandas",
+  "expected": "0",
+  "actual": "0",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "A08",
+  "name": "Strongest cell by total FRP",
+  "expected": "('-1.4_29.2', np.float64(7316.1))",
+  "actual": "('-1.4_29.2', 7316.1)",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "A10",
+  "name": "Detections per day equal pandas (5 days, 9 Dec partial)",
+  "expected": "{'2026-12-05': 24352, '2026-12-06': 19855, '2026-12-07': 27336, '2026-12-08': 38952, '2026-12-09': 31585}",
+  "actual": "{'2026-12-05': 24352, '2026-12-06': 19855, '2026-12-07': 27336, '2026-12-08': 38952, '2026-12-09': 31585}",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "A11",
+  "name": "Latest day is flagged partial",
+  "expected": "2026-12-09",
+  "actual": "['2026-12-09']",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "A12",
+  "name": "Event alerts = rows with confidence h and FRP > 10",
+  "expected": "4250",
+  "actual": "4250",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "A13",
+  "name": "Event alerts CRITICAL exactly when FRP >= 30",
+  "expected": "843",
+  "actual": "843",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "A14",
+  "name": "Cluster alerts = windows with count >= 5 or avg FRP >= 15",
+  "expected": "9854",
+  "actual": "9854",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "A15",
+  "name": "Cluster alerts CRITICAL exactly when count >= 10",
+  "expected": "2635",
+  "actual": "2635",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "A16",
+  "name": "Window metrics conserve detections (sum of hourly counts = rows)",
+  "expected": "142080",
+  "actual": "142080",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "A17",
+  "name": "12 data-quality checks, 0 failing rows",
+  "expected": "(12, 0)",
+  "actual": "(12, 0)",
+  "status": "PASS",
+  "note": "includes 'outside Africa bbox'"
+ },
+ {
+  "id": "A18",
+  "name": "Row counts of the 12 CSV exports equal the live views",
+  "expected": "no difference",
+  "actual": "no difference",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "A19",
+  "name": "Workbook has the 12 sheets, same row counts as the CSVs",
+  "expected": "12",
+  "actual": "(12, [])",
+  "status": "PASS",
+  "note": ""
+ },
+ {
+  "id": "A20",
+  "name": "Anomaly view does not invent flags with <7 days of data",
+  "expected": "only INSUFFICIENT_BASELINE / PARTIAL_DAY",
+  "actual": "['INSUFFICIENT_BASELINE', 'PARTIAL_DAY']",
+  "status": "PASS",
+  "note": ""
+ }
+]

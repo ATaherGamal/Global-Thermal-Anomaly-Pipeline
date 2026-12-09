@@ -1,0 +1,97 @@
+[
+ {
+  "id": "T01 no console errors",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "id": "T02 KPI values",
+  "ok": true,
+  "detail": "['43,739', '817.79MW', '21,308', '18.3%']"
+ },
+ {
+  "id": "T03 header sentence",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T04 map bubbles = cells + 5 city dots",
+  "ok": true,
+  "detail": "7851"
+ },
+ {
+  "id": "T05 hotspot levels sum 21,308",
+  "ok": true,
+  "detail": "['Critical 4,540', 'High 5,434', 'Moderate 5,504', 'Low 5,830']"
+ },
+ {
+  "id": "T06 FRP classes sum 142,080",
+  "ok": true,
+  "detail": "['Low (<5 MW) 72,437', 'Moderate (5-10 MW) 40,358', 'High (10-30 MW) 23,818', 'Extreme (>=30 MW) 5,467']"
+ },
+ {
+  "id": "T07 hotspot table 12 rows",
+  "ok": true,
+  "detail": "12"
+ },
+ {
+  "id": "T08 alerts subtitle once",
+  "ok": true,
+  "detail": "Raised by the pipeline when a detection crosses a threshold. Showing the 12 most recent of 14,104."
+ },
+ {
+  "id": "T09 subtitle not duplicated after resize",
+  "ok": true,
+  "detail": "Raised by the pipeline when a detection crosses a threshold. Showing the 12 most recent of 14,104."
+ },
+ {
+  "id": "T10 alerts 12 cards",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T11 no \"1 detections\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T12 titles say UTC not UTC+2",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "T13 map tooltip shows cell stats",
+  "ok": true,
+  "detail": "24 detections \u00b7 148.6 MW total | Strongest: 18.00 MW | 5.88\u00b0N, 28.13\u00b0E"
+ },
+ {
+  "id": "T14 map inside card",
+  "ok": true,
+  "detail": "[True, True]"
+ },
+ {
+  "id": "T15 file size < 2 MB",
+  "ok": true,
+  "detail": "0.97"
+ },
+ {
+  "id": "T16 no horizontal overflow @1024",
+  "ok": true,
+  "detail": "1024"
+ },
+ {
+  "id": "T16 no horizontal overflow @768",
+  "ok": true,
+  "detail": "768"
+ },
+ {
+  "id": "T16 no horizontal overflow @390",
+  "ok": true,
+  "detail": "390"
+ },
+ {
+  "id": "T17 no errors after resizes",
+  "ok": true,
+  "detail": "[]"
+ }
+]

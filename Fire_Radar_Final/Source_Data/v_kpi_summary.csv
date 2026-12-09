@@ -1,2 +1,2 @@
 latest_detection_ts,total_detections,detections_last_24h,detections_last_7d,detections_prev_7d,avg_frp_mw,max_frp_mw,total_frp_mw,max_bright_ti4_k,avg_bright_ti4_k,pct_high_confidence,pct_night,active_grid_cells,active_grid_cells_7d,total_alerts,critical_alerts
-2026-12-03 10:55:00+00,304,65,304,0,2.40,50.21,730.8,367,311.9,1.0,82.2,93,93,6,0
+2026-12-09 14:05:00+00,142080,43739,142080,0,8.28,817.79,1176281.1,367,335.5,4.3,18.3,21308,21308,14104,3478
