@@ -2,6 +2,8 @@
 
 Data Ingestion / Streaming Engineer deliverable. Fetches near-real-time fire detections for Egypt from the NASA FIRMS API and publishes each one exactly once to a Kafka topic, scheduled hourly by Airflow.
 
+> How the whole project fits together (exploration notebook, this ingestion stage, Spark streaming, warehouse and the FireRadar dashboard), with screenshots: [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md).
+
 ```
 NASA FIRMS API --> firms_client.py --> producer.py --> Kafka topic `nasa-fires` --> consumers
                                            ^
